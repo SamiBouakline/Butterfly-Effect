@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "dev": "node server.mjs"
+    "dev": "node server.mjs",
+    "test": "node --test",
+    "evaluate": "node scripts/evaluate.mjs"
   },
   "engines": {
     "node": ">=18"
