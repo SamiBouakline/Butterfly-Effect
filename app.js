@@ -856,6 +856,7 @@ function modelCardMarkup() {
         <div><dt>Training data</dt><dd>${modelInfo.examples} hand-written, fictional resident concerns in ${modelInfo.classes} classes</dd></div>
         <div><dt>Vocabulary</dt><dd>${modelInfo.vocabulary.toLocaleString()} words and word pairs</dd></div>
         <div><dt>Accuracy</dt><dd><strong>${Math.round(evaluation.accuracy * 100)}%</strong> (${evaluation.correct}/${evaluation.total}), leave-one-out: each example is tested on a model trained without it</dd></div>
+        <div><dt>Macro F1</dt><dd><strong>${(evaluation.metrics.macroF1 * 100).toFixed(1)}%</strong> across all classes. Each class contributes equally, including outside-sample concerns.</dd></div>
       </dl>
       <p>Rows are the true label, columns are what the model guessed. Green is correct.</p>
       <div class="confusion-wrap">
