@@ -2,6 +2,7 @@
 // scratch and trained in the browser on training-data.js. No external AI API.
 
 import { LABELS, trainingData } from "./training-data.js";
+import { classificationMetrics } from "./evaluation.js";
 
 const STOPWORDS = new Set(
   "a an and are as at be but by can do does for from has have how i in is it its of on or our so that the their them there they this to was we what when where which who why will with you your my me us not no don doesn didn isn aren wasn won couldn shouldn ve ll re".split(
@@ -112,7 +113,8 @@ export function evaluate(examples = trainingData) {
       return [label, { correct: row[label], total }];
     }),
   );
-  return { correct, total: examples.length, accuracy: correct / examples.length, confusion, perClass };
+  const metrics = classificationMetrics(confusion);
+  return { correct, total: examples.length, accuracy: metrics.accuracy, confusion, perClass, metrics };
 }
 
 let cachedEvaluation;
