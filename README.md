@@ -1,5 +1,7 @@
 # Butterfly Effect
 
+**Live demo — [Butterfly Effect on Vercel](https://butterfly-effect-beige.vercel.app/)**
+
 [![Verify Butterfly Effect](https://github.com/SamiBouakline/Butterfly-Effect/actions/workflows/ci.yml/badge.svg)](https://github.com/SamiBouakline/Butterfly-Effect/actions/workflows/ci.yml)
 
 Butterfly Effect is an offline hackathon demo for **community concern discovery**. A resident describes what they are seeing, then the app looks for possible threads in a small, source-linked sample of urban heat, health, shade, and housing opportunities. Each result separates **community input**, **source-supported claims**, and **system-inferred hypotheses** — and ends with one practical next step to test.
