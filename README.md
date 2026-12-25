@@ -1,8 +1,22 @@
 # Butterfly Effect
 
+[![Verify Butterfly Effect](https://github.com/SamiBouakline/Butterfly-Effect/actions/workflows/ci.yml/badge.svg)](https://github.com/SamiBouakline/Butterfly-Effect/actions/workflows/ci.yml)
+
 Butterfly Effect is an offline hackathon demo for **community concern discovery**. A resident describes what they are seeing, then the app looks for possible threads in a small, source-linked sample of urban heat, health, shade, and housing opportunities. Each result separates **community input**, **source-supported claims**, and **system-inferred hypotheses** — and ends with one practical next step to test.
 
 > **Guardrail:** Matches are suggestions to investigate, not verified causes or guaranteed solutions. Sources support individual claims; the connections between them are the sample's synthesis. Associations can be confounded by income, housing, behavior, and measurement choices.
+
+## Tests and model evaluation
+
+```bash
+npm test
+npm run evaluate
+npm run evaluate -- --json
+```
+
+GitHub Actions runs model, agent, and evidence integrity tests on Node.js 18 and 22. The model card in **How it works** displays macro F1 and the confusion matrix.
+
+The hand-written dataset contains 154 fictional concerns. Leave-one-out accuracy is 84.4% and macro F1 is 81.7%. Outside-sample recall is 28.0%, so the agent uses additional scope and confidence checks. These figures describe this sample only. Independent, locally collected evaluation is needed before using the model for decisions.
 
 ## Run locally
 
@@ -68,7 +82,7 @@ Sample and example inputs are labeled **Sample input** or **Example input** in t
 | `agent.js` | Agent planner: classify, ask or stop, run tools, write the cited brief |
 | `social.js` / `social.css` | Community feed: share an agent brief, "this affects me too" reactions, per-path signal totals (saved only in this browser) |
 | `community.js` | Fictional sample concern, five example concerns, transparent weighted keyword matcher (used as a cross-check) |
-| `data.js` | Local sample dataset: 11 sources, 4 opportunities, paths, scores, risks, next tests |
+| `data.js` | Local sample dataset: 16 sources, 5 opportunities, paths, scores, risks, next tests |
 | `app.js` | Concern intake and validation, discovery rendering, portfolio search/filter/sort, detail view, export |
 | `styles.css` | Core visual system and portfolio layout |
 | `detail.css` | Detail view, score ring, evidence path, panels, source ledger |
@@ -78,8 +92,7 @@ Sample and example inputs are labeled **Sample input** or **Example input** in t
 
 ## The local sample
 
-- **4 opportunity paths**, each with **5 nodes**: 2 source-supported anchors with real publisher links and 3 system-inferred steps. Every node is labeled **Source-supported** or **System-inferred**.
-- **11 sources** cited across the portfolio (EPA, WHO, CDC, DOE, American Forests, and others).
+- **5 opportunity paths**, each with **5 nodes**. Every node is labeled **Source-supported** or **System-inferred**.
 - **10 domains** mapped, from urban forestry and public health to housing, energy, and mobility.
 - Each opportunity includes uncertainty notes, unknowns, risks, and a concrete low-cost next test.
 
