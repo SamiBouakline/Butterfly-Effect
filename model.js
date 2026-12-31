@@ -33,14 +33,34 @@ export function tokenize(text) {
 
 /** Train a multinomial Naive Bayes model with Laplace smoothing. */
 export function train(examples, { alpha = 0.5 } = {}) {
+  if (!Array.isArray(examples) || examples.length === 0) {
+    throw new TypeError("Training requires at least one labelled example.");
+  }
+  if (!Number.isFinite(alpha) || alpha <= 0) {
+    throw new RangeError("The Laplace smoothing alpha must be a positive finite number.");
+  }
   const docCount = Object.fromEntries(LABELS.map((label) => [label, 0]));
   const wordCount = Object.fromEntries(LABELS.map((label) => [label, new Map()]));
   const totalWords = Object.fromEntries(LABELS.map((label) => [label, 0]));
   const vocab = new Set();
 
-  for (const [label, text] of examples) {
+  for (const example of examples) {
+    if (!Array.isArray(example) || example.length !== 2) {
+      throw new TypeError("Each training example must be a [label, text] pair.");
+    }
+    const [label, text] = example;
+    if (!LABELS.includes(label)) {
+      throw new TypeError(`Unsupported training label: ${String(label)}`);
+    }
+    if (typeof text !== "string" || !text.trim()) {
+      throw new TypeError("Training example text must be a non-empty string.");
+    }
+    const tokens = tokenize(text);
+    if (tokens.length === 0) {
+      throw new RangeError("Training examples must contain at least one useful token.");
+    }
     docCount[label] += 1;
-    for (const token of tokenize(text)) {
+    for (const token of tokens) {
       vocab.add(token);
       wordCount[label].set(token, (wordCount[label].get(token) ?? 0) + 1);
       totalWords[label] += 1;
