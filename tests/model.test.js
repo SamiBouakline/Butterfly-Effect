@@ -1,12 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { classificationMetrics } from "../evaluation.js";
-import { evaluate, model, predict, tokenize } from "../model.js";
+import { evaluate, model, predict, tokenize, train } from "../model.js";
 import { LABELS, trainingData } from "../training-data.js";
 import { opportunities, sources } from "../data.js";
 
 test("tokenization handles case, punctuation and word pairs", () => {
   assert.deepEqual(tokenize("Hot, streets!"), ["hot", "street", "hot_street"]);
+});
+
+test("training rejects malformed data and invalid smoothing parameters", () => {
+  assert.throws(() => train([]), /at least one labelled example/i);
+  assert.throws(() => train([[LABELS[0], "trees"]], { alpha: 0 }), /positive finite/i);
+  assert.throws(() => train([["unknown-label", "trees"]]), /unsupported training label/i);
+  assert.throws(() => train([[LABELS[0], "the and of"]]), /useful token/i);
+  assert.throws(() => train([[LABELS[0], ""]]), /non-empty string/i);
 });
 
 test("predictions are normalized and expose recognized words", () => {
