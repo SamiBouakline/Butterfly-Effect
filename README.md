@@ -74,6 +74,10 @@ The discovery view shows every step. After each run, the app fires a `butterfly:
 
 Sample and example inputs are labeled **Sample input** or **Example input** in the discovery view. Community text stays in the browser and is never sent or stored.
 
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the end-to-end workflow, module boundaries, evidence model, and the distinction between classifier output, keyword cross-checks, and curated source material.
+
 ## What's inside
 
 | File | Purpose |
